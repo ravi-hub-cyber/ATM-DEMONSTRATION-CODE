@@ -19,18 +19,6 @@ int digitCount(int digit)
     return count;
 }
 
-int numberDigitCount(long long digit)
-{
-    int count = 0;
-    do
-    {
-        int r = digit % 10;
-        count++;
-        digit /= 10;
-    } while (digit != 0);
-    return count;
-}
-
 void withdraw(double &balance, int &pin)
 {
     double amount;
