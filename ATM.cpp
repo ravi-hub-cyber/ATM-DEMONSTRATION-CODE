@@ -23,65 +23,79 @@ void withdraw(double &balance, int &pin)
 {
     double amount;
     int enteredPin;
+    cout << "ENTER AMOUNT IN THE MULTIPLE OF RS. 500, 200 & 100" << endl;
     cout << "ENTER AMOUNT: ";
     cin >> amount;
-    if (amount <= balance)
+    int amountInInt = int(amount);
+    if (amountInInt % 500 == 0 || amountInInt % 200 == 0 || amountInInt % 100 == 0)
     {
-        cout << "ENTER PIN: ";
-        cin >> enteredPin;
-        if (enteredPin == pin)
+        if (amount <= balance)
         {
-            balance = balance - amount;
-            Sleep(500);
-            cout << "PLEASE WAIT WHILE YOUR TRANSACTION IS BEING PROCESSED..." << endl;
-            Sleep(4000);
-            cout << "PLEASE COLLECT YOUR CASH" << endl;
-            int receiptOption;
-            Sleep(200);
-            cout << "ENTER 1 FOR RECEIPT\nENTER 0 FOR CANCEL" << endl;
-            cin >> receiptOption;
-            cout << "PLEASE WAIT..." << endl;
-            Sleep(3000);
-            if (receiptOption == 1)
+            cout << "ENTER PIN: ";
+            cin >> enteredPin;
+            if (enteredPin == pin)
             {
-                srand(time(0));
-                int num = 10000000 + rand() % 90000000;
-                time_t now = time(0);
-                tm *ltm = localtime(&now);
-                cout << "       RECEIPT    " << endl;
-                cout << "TRANSACTION TYPE: WITHDRAWAL" << endl;
-                cout << "DATE: "
-                     << ltm->tm_mday << "/"
-                     << 1 + ltm->tm_mon << "/"
-                     << 1900 + ltm->tm_year << endl;
-                cout << "TIME: ";
-                cout << setfill('0') << setw(2) << ltm->tm_hour << ":" << setw(2) << ltm->tm_min << ":"
-                     << setw(2) << ltm->tm_sec;
-                cout << endl;
-                cout << "WITHDRAWAL AMOUNT: " << amount << endl;
-                cout << "AVAILABLE BALANCE: " << balance << endl;
-                cout << "TRANSACTION ID: " << num << endl;
-                cout << "THANK YOU FOR VISITING..." << endl;
-            }
-            else if (receiptOption == 0)
-            {
-                cout << "THANK YOU FOR VISITING" << endl;
-                return;
+                balance = balance - amount;
+                Sleep(500);
+                cout << "PLEASE WAIT WHILE YOUR TRANSACTION IS BEING PROCESSED..." << endl;
+                Sleep(4000);
+                cout << "PLEASE COLLECT YOUR CASH" << endl;
+                int receiptOption;
+                Sleep(200);
+                cout << "ENTER 1 FOR RECEIPT\nENTER 0 FOR CANCEL" << endl;
+                cin >> receiptOption;
+                cout << "PLEASE WAIT..." << endl;
+                Sleep(3000);
+                if (receiptOption == 1)
+                {
+                    srand(time(0));
+                    int num = 10000000 + rand() % 90000000;
+                    time_t now = time(0);
+                    tm *ltm = localtime(&now);
+                    ofstream file("receipt.txt");
+                    file << "       RECEIPT    " << endl;
+                    file << "TRANSACTION TYPE: WITHDRAWAL" << endl;
+                    file << "DATE: "
+                         << ltm->tm_mday << "/"
+                         << 1 + ltm->tm_mon << "/"
+                         << 1900 + ltm->tm_year << endl;
+                    file << "TIME: ";
+                    file << setfill('0') << setw(2) << ltm->tm_hour << ":" << setw(2) << ltm->tm_min << ":"
+                         << setw(2) << ltm->tm_sec;
+                    file << endl;
+                    file << "WITHDRAWAL AMOUNT: " << amount << endl;
+                    file << "AVAILABLE BALANCE: " << balance << endl;
+                    file << "TRANSACTION ID: " << num << endl;
+                    file << "THANK YOU FOR VISITING..." << endl;
+                    cout << "THANK YOU FOR VISITING..." << endl;
+                    file.close();
+                    system("start notepad receipt.txt");
+                }
+                else if (receiptOption == 0)
+                {
+                    cout << "THANK YOU FOR VISITING" << endl;
+                    return;
+                }
+                else
+                {
+                    cout << "INVALID OPTION" << endl;
+                }
             }
             else
             {
-                cout << "INVALID OPTION" << endl;
+                cout << "INCORRECT PIN" << endl;
+                cout << "THANK YOU FOR VISITNG" << endl;
             }
         }
         else
         {
-            cout << "INCORRECT PIN" << endl;
-            cout << "THANK YOU FOR VISITNG" << endl;
+            cout << "INSUFFICIENT BALANCE" << endl;
+            cout << "THANK YOU FOR VISITING" << endl;
         }
     }
     else
     {
-        cout << "INSUFFICIENT BALANCE" << endl;
+        cout << "WE ARE UNABLE TO DISPENSE THIS CASH" << endl;
         cout << "THANK YOU FOR VISITING" << endl;
     }
 }
@@ -288,20 +302,23 @@ void depositMoney(double &balance, int &pin)
             int num = 10000000 + rand() % 90000000;
             time_t now = time(0);
             tm *ltm = localtime(&now);
-            cout << "       RECEIPT    " << endl;
-            cout << "TRANSACTION TYPE: DEPOSIT" << endl;
-            cout << "DATE: "
+            ofstream file("receipt.txt");
+            file << "       RECEIPT    " << endl;
+            file << "TRANSACTION TYPE: DEPOSIT" << endl;
+            file << "DATE: "
                  << ltm->tm_mday << "/"
                  << 1 + ltm->tm_mon << "/"
                  << 1900 + ltm->tm_year << endl;
-            cout << "TIME: ";
-            cout << setfill('0') << setw(2) << ltm->tm_hour << ":" << setw(2) << ltm->tm_min << ":"
+            file << "TIME: ";
+            file << setfill('0') << setw(2) << ltm->tm_hour << ":" << setw(2) << ltm->tm_min << ":"
                  << setw(2) << ltm->tm_sec;
-            cout << endl;
-            cout << "DEPOSITED AMOUNT: " << depositMoney << endl;
-            cout << "AVAILABLE BALANCE: " << balance << endl;
-            cout << "TRANSACTION ID: " << num << endl;
-            cout << "THANK YOU FOR VISITING..." << endl;
+            file << endl;
+            file << "DEPOSITED AMOUNT: " << depositMoney << endl;
+            file << "AVAILABLE BALANCE: " << balance << endl;
+            file << "TRANSACTION ID: " << num << endl;
+            file << "THANK YOU FOR VISITING..." << endl;
+            file.close();
+            system("start notepad receipt.txt");
         }
         else if (receiptOption == 0)
         {
@@ -322,7 +339,7 @@ void depositMoney(double &balance, int &pin)
 int main()
 {
     double balance = 10000;
-    int pin = 4586;
+    int pin = 1735;
     long long mobileNumber = 7866863464;
     int choice;
     while (1)
